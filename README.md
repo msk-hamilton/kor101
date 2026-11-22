@@ -17,5 +17,9 @@ Lessons, games and songs for Korean 101.
 | 3과 · 가족이에요 (lesson) | ch3-lesson.html |
 | 대화 만들기 3 · Dialogue Builder 3 (3과 과제 1, code DB3-) | dialogue-builder-3.html |
 | 우리 가족 · Family drawing (3과 과제 2) | family-draw.html |
+| 4과 · 몇 살이에요? (lesson) | ch4-lesson.html |
+| 4과 노래 (counting song) | chapter4song.html + chapter4song.mp3 (your song file) |
+| 한국어 낚시 · Go Fish, class version (4과) | go-fish-class.html |
+| 한국어 낚시 · Go Fish, practice (4과, ungraded) | go-fish.html |
 
 Every page is a single self-contained file (pictures and audio are built in), so the site works as soon as GitHub Pages is turned on.
