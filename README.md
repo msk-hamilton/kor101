@@ -21,5 +21,7 @@ Lessons, games and songs for Korean 101.
 | 4과 노래 (counting song) | chapter4song.html + chapter4song.mp3 (your song file) |
 | 한국어 낚시 · Go Fish, class version (4과) | go-fish-class.html |
 | 한국어 낚시 · Go Fish, practice (4과, ungraded) | go-fish.html |
+| 5과 · 이거 뭐예요? (lesson) | ch5-lesson.html |
+| 네? 아니요? · Yes or No (5과 practice, ungraded) | yes-or-no.html |
 
 Every page is a single self-contained file (pictures and audio are built in), so the site works as soon as GitHub Pages is turned on.
