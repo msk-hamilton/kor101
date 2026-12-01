@@ -23,5 +23,7 @@ Lessons, games and songs for Korean 101.
 | 한국어 낚시 · Go Fish, practice (4과, ungraded) | go-fish.html |
 | 5과 · 이거 뭐예요? (lesson) | ch5-lesson.html |
 | 네? 아니요? · Yes or No (5과 practice, ungraded) | yes-or-no.html |
+| 6과 · 무슨 과목을 좋아해요? (lesson) | ch6-lesson.html |
+| 나의 시간표 · My Dream Timetable (6과, ungraded; add ?other=1 for the advanced version) | my-timetable.html |
 
 Every page is a single self-contained file (pictures and audio are built in), so the site works as soon as GitHub Pages is turned on.
