@@ -87,6 +87,19 @@ h1 small{display:block;font-size:.85rem;color:var(--muted);font-weight:500}
 .big{font-size:3rem;font-weight:900;color:var(--plum)}
 .stars{font-size:2.4rem;letter-spacing:.1em}
 .hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.demo .dbox{max-width:640px}
+.dslide{display:grid;gap:12px;justify-items:center;text-align:center;min-height:330px;align-content:center}
+.dslide .pic{max-width:180px}
+.dslide .ask{justify-content:center;text-align:left}
+.dslide .opt{max-width:420px;width:100%;pointer-events:none}
+.dslide .tip{font-size:1.05rem;max-width:440px}
+.mean{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-align:left;font-size:1.05rem;max-width:440px}
+.mean b{font-size:1.2rem}
+.dnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.ddots{display:flex;gap:6px}.ddots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.ddots i.on{background:var(--plum)}
+.pulse{animation:pulse 1s ease-in-out infinite;box-shadow:0 0 0 4px var(--sun)}
+@keyframes pulse{50%{box-shadow:0 0 0 9px var(--sun)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
 .dict{position:fixed;inset:0;background:rgba(20,14,40,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
 .dbox{background:var(--surface);border-radius:22px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:18px 18px 22px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
 .dhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
@@ -108,8 +121,16 @@ h1 small{display:block;font-size:.85rem;color:var(--muted);font-weight:500}
 <div class="wrap" id="app">
   <header>
     <h1 lang="ko">네? 아니요?<small>ne? a-ni-yo? · Yes or no? · 5과</small></h1>
-    <div class="hbtns"><button class="tog" id="dictBtn" type="button">📖 Dictionary · 사전</button><button class="tog" id="romBtn" type="button" aria-pressed="true">Romanization</button></div>
+    <div class="hbtns"><button class="tog" id="helpBtn" type="button">❓ How to play</button><button class="tog" id="dictBtn" type="button">📖 Dictionary · 사전</button><button class="tog" id="romBtn" type="button" aria-pressed="true">Romanization</button></div>
   </header>
+
+  <div class="dict demo" id="demo" hidden role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+    <div class="dbox">
+      <div class="dhead"><h2 id="demoTitle">❓ How to play</h2><button class="btn" id="demoClose" type="button">Close · 닫기</button></div>
+      <div class="dslide" id="dslide" aria-live="polite"></div>
+      <div class="dnav"><button class="btn" id="dPrev" type="button">← Back</button><div class="ddots" id="ddots"></div><button class="btn primary" id="dNext" type="button">Next →</button></div>
+    </div>
+  </div>
 
   <div class="dict" id="dict" hidden role="dialog" aria-modal="true" aria-labelledby="dictTitle">
     <div class="dbox">
@@ -130,6 +151,7 @@ h1 small{display:block;font-size:.85rem;color:var(--muted);font-weight:500}
       <button class="level" type="button" data-l="2" aria-pressed="false"><b>Level 2</b>All 12 things</button>
     </div>
     <div class="namebox"><label for="pname">Your name, as it appears in Teams</label><input id="pname" maxlength="60" autocomplete="name"><div class="nerr" id="nerr" role="alert"></div></div>
+    <p><button class="btn" id="helpBtn2" type="button">❓ How to play</button></p>
     <button class="btn primary" id="go" type="button">Start · 시작!</button>
     <p class="rom" style="margin-top:12px">Turn your sound on. When you finish, send your code to your teacher.</p>
     <details class="tcheck"><summary>For teachers: check a code</summary>
@@ -264,6 +286,34 @@ h1 small{display:block;font-size:.85rem;color:var(--muted);font-weight:500}
   $('dict').addEventListener('click',e=>{ if(e.target===$('dict')) closeDict(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('dict').hidden) closeDict(); });
   $('again').onclick=()=>say(qK(Q[qi][1]));
+
+  /* ---------- how to play ---------- */
+  const DP='연필', DW='책';
+  const bubble=w=>'<div class="ask"><img src="'+DATA.IMG.nabi+'" alt="나비" style="width:56px"><div class="bub"><div class="who" lang="ko">나비</div><div class="q" lang="ko">'+esc(qK(w))+'</div><div class="rom">'+esc(qR(w))+'</div></div></div>';
+  const card=(k,r,en,ok)=>'<div class="opt'+(ok?' right':'')+'"><span class="k" lang="ko">'+esc(k)+'</span><span class="rom">'+esc(r)+'</span><span style="display:block;color:var(--plum);font-weight:600">'+esc(en)+'</span></div>';
+  const pic=w=>'<img class="pic" src="'+DATA.IMG[T[w][3]]+'" alt="'+esc(T[w][2])+'">';
+  const SLIDES=[
+    ()=>pic(DP)+bubble(DP)+'<p class="tip">나비 shows you a picture and asks a question. <b>Is this a pencil?</b></p>',
+    ()=>pic(DP)+card('네, '+isK(DP).replace('.','!'),'ne, '+isR(DP).replace('.','!'),'Yes, it’s a pencil!',true)+card('아니요, '+notK(DP),'a-ni-yo, '+notR(DP),'No, it’s not a pencil.')+'<p class="tip">It <b>is</b> a pencil, so choose <b>네</b> (yes).</p>',
+    ()=>pic(DW)+bubble(DP)+card('아니요, '+notK(DP),'a-ni-yo, '+notR(DP),'No, it’s not a pencil.',true)+'<p class="tip">This picture is a book, not a pencil. 나비 is wrong, so choose <b>아니요</b> (no).</p>',
+    ()=>pic(DW)+card(isK(DW),isR(DW),'It’s a book.',true)+'<p class="tip">Then choose what it really is.</p>',
+    ()=>'<div class="mean"><b lang="ko">네</b><span><span class="rom">ne</span> · yes</span><b lang="ko">아니요</b><span><span class="rom">a-ni-yo</span> · no</span><b lang="ko">이에요 / 예요</b><span><span class="rom">i-e-yo / ye-yo</span> · it is (both mean the same thing)</span><b lang="ko">이 / 가 아니에요</b><span><span class="rom">i / ga a-ni-e-yo</span> · it is not</span><b lang="ko">이거</b><span><span class="rom">i-geo</span> · this</span></div><p class="tip">Press 🔊 to hear 나비 again.</p>',
+    ()=>'<p class="tip" style="font-size:1.2rem">Don’t know a word?<br>Press <b>📖 Dictionary · 사전</b> at the top. It shows every word with a picture. Tap a word to hear it!</p>'];
+  let ds=0;
+  function drawDemo(){
+    $('dslide').innerHTML=SLIDES[ds]();
+    $('ddots').innerHTML=SLIDES.map((_,i)=>'<i class="'+(i===ds?'on':'')+'"></i>').join('');
+    $('dPrev').disabled=ds===0; $('dNext').textContent=ds===SLIDES.length-1?'Got it! ✓':'Next →';
+    $('dictBtn').classList.toggle('pulse',ds===SLIDES.length-1);
+  }
+  let demoFocus=null;
+  function openDemo(){ demoFocus=document.activeElement; ds=0; drawDemo(); $('demo').hidden=false; $('dNext').focus(); }
+  function closeDemo(){ $('demo').hidden=true; $('dictBtn').classList.remove('pulse'); if(demoFocus&&demoFocus.focus) demoFocus.focus(); }
+  $('helpBtn').onclick=openDemo; $('helpBtn2').onclick=openDemo; $('demoClose').onclick=closeDemo;
+  $('dPrev').onclick=()=>{ if(ds>0){ ds--; drawDemo(); } };
+  $('dNext').onclick=()=>{ if(ds<SLIDES.length-1){ ds++; drawDemo(); } else { closeDemo(); setTimeout(()=>{ $('dictBtn').classList.add('pulse'); setTimeout(()=>$('dictBtn').classList.remove('pulse'),3000); },50); } };
+  $('demo').addEventListener('click',e=>{ if(e.target===$('demo')) closeDemo(); });
+  document.addEventListener('keydown',e=>{ if($('demo').hidden) return; if(e.key==='Escape') closeDemo(); if(e.key==='ArrowRight') $('dNext').click(); if(e.key==='ArrowLeft') $('dPrev').click(); });
   $('nextBtn').onclick=()=>{ qi++; if(qi<N) show(); else end(); };
   const FORM_URL='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=FRbSofJNckuuPedsMckde9iZ-S1ScxZDg_mJLBXkw4RURDNSQ1MzQlBESlJQVEcwR1hFRk1NWk1BOS4u&r0c3d21ee8093498ba1a547da2a26e2f7=NAME&rb5b30148e6094774896b4327030c0405=CODE';
   const ALPH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
