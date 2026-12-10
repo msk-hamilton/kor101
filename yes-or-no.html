@@ -204,9 +204,9 @@ h1 small{display:block;font-size:.85rem;color:var(--muted);font-weight:500}
 
   $('nabi').src=DATA.IMG.nabi;
   $('romBtn').onclick=e=>{ const on=e.currentTarget.getAttribute('aria-pressed')!=='true'; e.currentTarget.setAttribute('aria-pressed',on); $('app').classList.toggle('no-rom',!on); };
-  const G5=/[?&]g5=1/.test(location.search);
-  let level=G5?5:1;
-  if(G5){ $('levels').hidden=true; const t=document.createElement('p'); t.className='rom'; t.style.fontWeight='700'; t.textContent='Grade 5 · 8 school things'; $('levels').after(t); }
+  const G5=/[?&](v2|easy|g5)=1/.test(location.search);
+  let level=G5?'V':1;
+  if(G5){ $('levels').hidden=true; const t=document.createElement('p'); t.className='rom'; t.style.fontWeight='700'; t.textContent='v2 · 8 school things'; $('levels').after(t); }
   document.querySelectorAll('.level').forEach(b=>b.onclick=()=>{ level=+b.dataset.l; document.querySelectorAll('.level').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); });
 
   const N=10; let Q=[], qi=0, score=0, firstTry=true, stage=1, res=[];
@@ -274,9 +274,9 @@ h1 small{display:block;font-size:.85rem;color:var(--muted);font-weight:500}
   $('copyBtn').onclick=()=>{ const c=$('finCode').textContent, ok=()=>{$('copyBtn').textContent='Copied';};
     const sel=()=>{const rg=document.createRange();rg.selectNodeContents($('finCode'));const g=getSelection();g.removeAllRanges();g.addRange(rg);$('copyBtn').textContent='Press Ctrl+C to copy';};
     try{ navigator.clipboard.writeText(c).then(ok,sel); }catch(e){ sel(); } };
-  $('tCheck').onclick=()=>{ const n=$('tName').value, c=$('tCode').value.trim().toUpperCase(), m=c.match(/^YN-([125])-(\d{1,2})-([A-Z0-9]{4})$/), out=$('tRes');
+  $('tCheck').onclick=()=>{ const n=$('tName').value, c=$('tCode').value.trim().toUpperCase(), m=c.match(/^YN-([125EV])-(\d{1,2})-([A-Z0-9]{4})$/), out=$('tRes');
     if(!n.trim()||!m){ out.textContent='Enter the student’s name and a code like YN-1-8-ABCD.'; return; }
-    out.textContent= makeCode(n,+m[1],+m[2])===c ? 'Valid code. Finished '+(m[1]==='5'?'the Grade 5 version':'Level '+m[1])+' with '+m[2]+' of 10 right on the first try.' : 'This code doesn’t match that name. Check the spelling of the name.'; };
+    out.textContent= makeCode(n,/\d/.test(m[1])?+m[1]:m[1],+m[2])===c ? 'Valid code. Finished '+(/[E5V]/.test(m[1])?'v2':'Level '+m[1])+' with '+m[2]+' of 10 right on the first try.' : 'This code doesn’t match that name. Check the spelling of the name.'; };
   $('pname').addEventListener('keydown',e=>{ if(e.key==='Enter') start(); });
   function start(){ const n=$('pname').value.trim(); if(!n){ $('nerr').textContent='Type your name first. It becomes part of your code.'; $('start').hidden=false; $('done').hidden=true; $('pname').focus(); return; } player=n; $('nerr').textContent='';
     Q=build(); qi=0; score=0; res=[]; $('start').hidden=true; $('done').hidden=true; $('play').hidden=false; show(); }
